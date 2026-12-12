@@ -35,3 +35,23 @@ jobs:
 
       - name: Package Application
         run: mvn package
+        
+      #Upload WAR
+      - name: Uplaod WAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: myapp
+          path: target/*.war
+
+  deploy:
+      runs-on: ubuntu-latest
+      needs: build
+      environment: production
+
+      steps:
+        # Download WAR Artifact
+        - name: Download WAR artifact
+          uses: actions/download-artifact@v4
+          with:
+            name: myapp
+
